@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Background Animation */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url('https://source.unsplash.com/random/1920x1080/?productivity') no-repeat center center/cover;
+            opacity: 0.15;
+            z-index: 1;
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: white;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        p {
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+        }
+
+        .profession-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 20px;
+            padding: 30px 20px;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-15px) scale(1.05);
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .card i {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .other-btn {
+            background: rgba(255,255,255,0.2);
+            border: 2px dashed white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Welcome to Your Todo List</h1>
+        <p>Choose your profession to personalize your experience</p>
+
+        <div class="profession-grid">
+            <div class="card" onclick="selectProfession('Student')">
+                <i class="bi bi-book"></i>
+                <h4>Student</h4>
+            </div>
+            <div class="card" onclick="selectProfession('Businessman')">
+                <i class="bi bi-briefcase"></i>
+                <h4>Businessman</h4>
+            </div>
+            <div class="card" onclick="selectProfession('Professional')">
+                <i class="bi bi-person-workspace"></i>
+                <h4>Professional</h4>
+            </div>
+            <div class="card" onclick="selectProfession('Freelancer')">
+                <i class="bi bi-laptop"></i>
+                <h4>Freelancer</h4>
+            </div>
+            <div class="card other-btn" onclick="selectProfession('Other')">
+                <i class="bi bi-plus-circle"></i>
+                <h4>Other</h4>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function selectProfession(profession) {
+            localStorage.setItem('userProfession', profession);
+            
+            if (profession === 'Other') {
+                let other = prompt("Enter your profession:");
+                if (other) {
+                    localStorage.setItem('userProfession', other);
+                }
+            }
+
+            alert(`Welcome, ${localStorage.getItem('userProfession')} Redirecting to your Todo List...`);
+            
+            // Redirect to your main todo page
+            window.location.href = "Main-todo.HTML"; 
+        }
+    </script>
+</body>
+</html>
